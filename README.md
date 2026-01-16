@@ -1,57 +1,100 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# Earthquake Donation (Blockchain + CLI)
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+A blockchain-based donation/campaign system for earthquake relief, including:
+- Solidity smart contracts + Hardhat tooling for development, testing, and deployment
+- A Rust-based command-line interface (CLI) under `earthquake-cli/` to interact with the contracts
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+---
 
-## Project Overview
+## Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+  - [Smart Contracts (Solidity)](#smart-contracts-solidity)
+  - [CLI (Rust)](#cli-rust)
+- [Repository Structure](#repository-structure)
+- [Prerequisites](#prerequisites)
+  - [Blockchain side](#blockchain-side)
+  - [CLI side](#cli-side)
+- [Quick Start](#quick-start)
+- [Smart Contract Development](#smart-contract-development)
+  - [Compile](#compile)
+  - [Test](#test)
+  - [Local Deploy](#local-deploy)
+  - [Testnet Deploy](#testnet-deploy)
+- [CLI (earthquake-cli)](#cli-earthquake-cli)
+  - [Build](#build)
+  - [Configuration (.env)](#configuration-env)
+  - [Usage](#usage)
+- [Environment & Secrets](#environment--secrets)
+- [Git Hygiene (.gitignore)](#git-hygiene-gitignore)
+- [Common Issues](#common-issues)
+- [License](#license)
 
-This example project includes:
+---
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+## Overview
 
-## Usage
+This project provides an on-chain workflow for:
+- Creating donation campaigns
+- Receiving donations for campaigns
+- Listing/viewing campaigns and donations
 
-### Running Tests
+It also includes a Rust CLI that aims to make these actions easy to execute from the terminal.
 
-To run all the tests in the project, execute the following command:
+---
 
-```shell
-npx hardhat test
-```
+## Features
 
-You can also selectively run the Solidity or `mocha` tests:
+### Smart Contracts (Solidity)
+- Campaign creation (with target/goal and optional closure mechanism depending on implementation)
+- Donation execution
+- Read functions to list campaigns and donations
+- Tests and deployment scripts/modules (Hardhat + optionally Ignition)
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+### CLI (Rust)
+Implemented under `earthquake-cli/` with command modules such as:
+- `create_campaign`
+- `donation`
+- `list_campaigns`
+- `list_donations`
 
-### Make a deployment to Sepolia
+The CLI is intended to:
+- Create campaigns from the terminal
+- Donate to a campaign
+- List campaigns and donations
+- Show details (if implemented in your command set)
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+---
 
-To run the deployment to a local chain:
+## Repository Structure
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+Typical layout:
+- `contracts/` — Solidity contracts (e.g., `EarthquakeDonation.sol`)
+- `scripts/` — deployment / transaction scripts
+- `test/` — TypeScript tests
+- `hardhat.config.ts` — Hardhat configuration
+- `ignition/modules/` — Hardhat Ignition modules (if used)
+- `earthquake-cli/` — Rust CLI project (Cargo project)
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+---
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+## Prerequisites
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+### Blockchain side
+- Node.js (LTS recommended)
+- npm (or pnpm/yarn)
+- Hardhat toolchain (installed via dependencies)
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+### CLI side
+- Rust toolchain (stable)
+  - `rustc`, `cargo`
 
-After setting the variable, you can run the deployment with the Sepolia network:
+---
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+## Quick Start
+
+### 1) Clone & install dependencies
+```bash
+git clone https://github.com/bobosii/earthquake-donation.git
+cd earthquake-donation
+npm install
