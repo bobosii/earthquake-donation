@@ -1,0 +1,78 @@
+# Node modules
+/node_modules
+
+# Compilation output
+/dist
+
+# pnpm deploy output
+/bundle
+
+# Hardhat Build Artifacts
+/artifacts
+
+# Hardhat compilation (v2) support directory
+/cache
+
+# Typechain output
+/types
+
+# Hardhat coverage reports
+/coverage
+# =========================
+# Node / JavaScript
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build outputs
+dist/
+build/
+out/
+lib/
+coverage/
+.nyc_output/
+
+# Caches
+.cache/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# Environment files (DO NOT COMMIT)
+.env
+.env.*
+!.env.example
+
+# =========================
+# Hardhat / Foundry
+# =========================
+artifacts/
+cache/
+typechain/
+typechain-types/
+coverage.json
+gasReporterOutput.json
+
+# Foundry (if used)
+out/
+broadcast/
+forge-cache/
+*.snap
+
+# =========================
+# IDE / OS
+# =========================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# =========================
+# Misc
+# =========================
+*.log

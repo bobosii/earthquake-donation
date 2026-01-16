@@ -1,0 +1,19 @@
+[package]
+name = "earthquake-cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+# CLI arg parser
+clap = { version = "4", features = ["derive"] }
+
+# Hata yönetimi
+eyre = "0.6"
+
+# .env dosyası okumak için
+dotenvy = "0.15"
+ethers = { version = "2.0.14", features = ["abigen"] }
+chrono = "0.4.42"
